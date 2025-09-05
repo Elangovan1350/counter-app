@@ -16,16 +16,18 @@ const App = () => {
     const tl = gsap.timeline();
     tl.to("#countNumber", {
       yPercent: 100,
-      opacity: 0,
+      opacity: 0.5,
+      duration: 0.1,
       onComplete: () => {
         setCount(count + 1);
       },
     });
 
-    tl.set("#countNumber", { yPercent: -100, opacity: 0 });
+    tl.set("#countNumber", { yPercent: -100, opacity: 0.5 });
     tl.to("#countNumber", {
       yPercent: 0,
       opacity: 1,
+      duration: 0.1,
     });
   });
   const resetCount = contextSafe(() => {
@@ -33,33 +35,41 @@ const App = () => {
 
     tl.to("#countNumber", {
       yPercent: 100,
-      opacity: 0,
+      opacity: 0.5,
+      duration: 0.1,
       onComplete: () => {
         setCount(0);
       },
     });
 
-    tl.set("#countNumber", { yPercent: -100, opacity: 0 });
-    tl.to("#countNumber", {
-      yPercent: 0,
-      opacity: 1,
-    });
+    tl.set("#countNumber", { yPercent: -100, opacity: 0.5 });
+    tl.to(
+      "#countNumber",
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.1,
+      },
+      "<"
+    );
   });
   const decreaseCount = contextSafe(() => {
     const tl = gsap.timeline();
 
     tl.to("#countNumber", {
       yPercent: -100,
-      opacity: 0,
+      opacity: 0.5,
+      duration: 0.1,
       onComplete: () => {
         setCount(count - 1);
       },
     });
 
-    tl.set("#countNumber", { yPercent: 100, opacity: 0 });
+    tl.set("#countNumber", { yPercent: 100, opacity: 0.5 });
     tl.to("#countNumber", {
       yPercent: 0,
       opacity: 1,
+      duration: 0.1,
     });
   });
   return (
@@ -69,7 +79,7 @@ const App = () => {
         <div className="overflow-y-hidden flex justify-center items-center ">
           <p
             id="countNumber"
-            className={`text-5xl  font-semibold ${
+            className={`text-5xl   font-semibold ${
               count > 0
                 ? "text-green-400"
                 : count < 0
